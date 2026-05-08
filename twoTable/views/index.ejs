@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1 class="main-heading">
+        Student Academic Details
+    </h1>
+
+    <div class="table-box">
+
+        <!-- Left Table -->
+
+        <div class="table-part">
+
+            <h2>Result Status</h2>
+
+            <table>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Result</th>
+                </tr>
+
+                <% students.forEach(s => { %>
+
+                    <tr>
+                        <td><%= s.name %></td>
+                        <td class="<%= s.result == 'Pass' ? 'pass' : 'fail' %>">
+                            <%= s.result %>
+                        </td>
+                    </tr>
+
+                <% }) %>
+
+            </table>
+
+        </div>
+
+        <!-- Right Table -->
+
+        <div class="table-part">
+
+            <h2>CGPA Details</h2>
+
+            <table>
+                <tr>
+                    <th>Student Name</th>
+                    <th>CGPA</th>
+                </tr>
+
+                <% students.forEach(s => { %>
+
+                    <tr>
+                        <td><%= s.name %></td>
+                        <td><%= s.cgpa %></td>
+                    </tr>
+
+                <% }) %>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

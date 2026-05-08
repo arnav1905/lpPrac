@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .form-box {
+            width: 90%;
+            max-width: 420px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .form-box label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+        }
+        .form-box input,
+        .form-box textarea {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        .form-box textarea {
+            min-height: 100px;
+        }
+        .satisfied-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 8px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .satisfied-row > label {
+            margin: 0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Toggle Button Styles */
+        .toggle-wrap {
+            display: flex;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #ccc;
+            background: #f5f5f5;
+        }
+        .toggle-wrap button {
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            background: transparent;
+            color: #888;
+            transition: background 0.2s, color 0.2s;
+        }
+        .toggle-wrap button.active-no {
+            background: #e24b4a;
+            color: #fff;
+            border-radius: 20px 0 0 20px;
+        }
+        .toggle-wrap button.active-yes {
+            background: #1d9e75;
+            color: #fff;
+            border-radius: 0 20px 20px 0;
+        }
+
+        #btn {
+            width: 100%;
+            margin-top: 5px;
+            padding: 10px;
+            border-radius: 6px;
+            background: #0078d4;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        #btn:hover { background: #005fa3; }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="form-box">
+            <label for="n">Name</label>
+            <input type="text" id="n" placeholder="Enter Name">
+
+            <label for="m">Feedback</label>
+            <textarea id="m" placeholder="Enter Feedback"></textarea>
+
+            <div class="satisfied-row">
+                <label>Satisfied?</label>
+                <div class="toggle-wrap">
+                    <button id="btn-no" class="active-no">No</button>
+                    <button id="btn-yes">Yes</button>
+                </div>
+            </div>
+
+            <button id="btn">Submit</button>
+        </div>
+    </div>
+
+    <script>
+        var satisfied = 'No';
+
+        $("#btn-no").on("click", function () {
+            satisfied = 'No';
+            $("#btn-no").addClass("active-no").removeClass("active-yes");
+            $("#btn-yes").removeClass("active-yes");
+        });
+
+        $("#btn-yes").on("click", function () {
+            satisfied = 'Yes';
+            $("#btn-yes").addClass("active-yes").removeClass("active-no");
+            $("#btn-no").removeClass("active-no");
+        });
+
+        $("#btn").on("click", function () {
+            var n = $("#n").val().trim();
+            var m = $("#m").val().trim();
+            if (!n || !m) {
+                alert("Please fill in all fields.");
+                return;
+            }
+            alert("Successfully done!  " );
+        });
+    </script>
+</body>
+</html>

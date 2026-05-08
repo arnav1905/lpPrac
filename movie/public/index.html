@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie Ticket Booking</title>
+
+<style>
+body{
+    font-family:Arial;
+    margin:0;
+    background:#eef2ff;
+}
+
+.header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:300px;
+    margin:60px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+select, input{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+button:hover{
+    background:#0f2a6b;
+}
+
+#result{
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🎬 Movie Ticket Booking</h1>
+</div>
+
+<div class="container">
+
+    <h3>Select Movie</h3>
+    <select id="movie">
+        <option>Avengers</option>
+        <option>Spider-Man</option>
+        <option>Batman</option>
+    </select>
+
+    <h3>Tickets</h3>
+    <input type="number" id="tickets" value="1" min="1">
+
+    <button onclick="book()">Book Ticket</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+function book(){
+
+    let movie = document.getElementById("movie").value;
+    let tickets = document.getElementById("tickets").value;
+
+    let price = 200;
+    let total = tickets * price;
+
+    document.getElementById("result").innerHTML =
+        "Movie: " + movie + "<br>Total: ₹" + total;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Solar Energy Services India</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4fff6;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#ffb300;
+}
+
+.navbar-brand{
+    color:black !important;
+    font-weight:bold;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(to right,#ffb300,#ff6f00);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.header h1{
+    font-size:40px;
+    font-weight:bold;
+}
+
+/* SERVICE CARD */
+.card-box{
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+}
+
+.card-box:hover{
+    transform:translateY(-8px);
+}
+
+.card-box img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* BUTTON */
+.btn-offer{
+    background:#ff6f00;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    width:100%;
+}
+
+.btn-offer:hover{
+    background:#e65100;
+}
+
+/* OFFER BOX */
+.offer-box{
+    display:none;
+    margin-top:10px;
+    background:#fff3e0;
+    padding:10px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+/* SHOW */
+.show{
+    display:block;
+    animation:fade 0.3s ease-in;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* FOOTER */
+footer{
+    margin-top:40px;
+    background:#ffb300;
+    color:black;
+    text-align:center;
+    padding:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg px-3">
+    <a class="navbar-brand" href="#">SolarIndia Energy ☀️</a>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Renewable Solar Energy Services</h1>
+    <p>Clean Energy | Save Electricity | Go Green India</p>
+</div>
+
+<!-- CONTENT -->
+<div class="container mt-4">
+
+    <div class="row">
+
+        <!-- CARD 1 -->
+        <div class="col-md-4">
+            <div class="card-box">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276">
+                <h5>Home Solar Panel</h5>
+                <p>Power your home with solar energy</p>
+
+                <button class="btn-offer" onclick="toggle('home')">
+                    View Offers
+                </button>
+
+                <div id="home" class="offer-box">
+                    ₹50,000 system → ₹40,000 subsidy price<br>
+                    Free installation included
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="col-md-4">
+            <div class="card-box">
+                <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d">
+                <h5>Solar Water Heater</h5>
+                <p>Eco-friendly hot water system</p>
+
+                <button class="btn-offer" onclick="toggle('water')">
+                    View Offers
+                </button>
+
+                <div id="water" class="offer-box">
+                    ₹18,000 → ₹14,999 offer price<br>
+                    5-year warranty included
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="col-md-4">
+            <div class="card-box">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d">
+                <h5>Solar Street Lights</h5>
+                <p>Energy saving public lighting</p>
+
+                <button class="btn-offer" onclick="toggle('street')">
+                    View Offers
+                </button>
+
+                <div id="street" class="offer-box">
+                    ₹5,000 per unit → ₹3,999 bulk price<br>
+                    Installation support available
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 SolarIndia Energy | Government Renewable Initiative
+</footer>
+
+<script>
+function toggle(id){
+
+    let box = document.getElementById(id);
+
+    if(box.classList.contains("show")){
+        box.classList.remove("show");
+    } else {
+        box.classList.add("show");
+    }
+}
+</script>
+
+</body>
+</html>

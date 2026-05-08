@@ -1,0 +1,43 @@
+mkdir c:\docker-project
+cd c:\docker-project
+dir
+docker build -t mydockerimage .
+docker images
+docker run mydockerimage
+docker ps -a
+docker logs "contyainerid"
+
+DockerFile
+
+# Base image
+FROM ubuntu:latest
+
+# Install python
+RUN apt-get update && apt-get install -y python3
+
+# Default command
+CMD ["echo", "Hello, Docker is working!"]
+
+git --version
+mkdir myproject
+cd myproject
+notepad index.html
+git init
+git add .
+git commit -m "First Commit"
+git remote add origin https://github.com/username/myproject.git
+git branch -M main
+git push -u origin main
+
+
+cd myproject
+git branch feature
+git checkout feature
+notepad index.html
+git add .
+git commit -m "Updated feature branch"
+git push origin feature
+git checkout main
+git pull origin main
+git merge feature
+git push origin main

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Departments</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #efefef;
+            padding: 40px;
+        }
+
+        h1{
+            text-align: center;
+            color: darkblue;
+            margin-bottom: 40px;
+        }
+
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 20px;
+        }
+
+        .box{
+            background-color: #4f79d8;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .box h2{
+            margin-bottom: 20px;
+        }
+
+        button{
+            background-color: orange;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h1>Department Information</h1>
+
+    <div class="grid">
+
+        <div class="box">
+            <h2>IT</h2>
+            <button class="b" data-dept="IT">
+                View
+            </button>
+        </div>
+
+        <div class="box">
+            <h2>COMP</h2>
+            <button class="b" data-dept="COMP">
+                View
+            </button>
+        </div>
+
+        <div class="box">
+            <h2>ETC</h2>
+            <button class="b" data-dept="ETC">
+                View
+            </button>
+        </div>
+
+        <div class="box">
+            <h2>MECH</h2>
+            <button class="b" data-dept="MECH">
+                View
+            </button>
+        </div>
+
+        <div class="box">
+            <h2>ELECT</h2>
+            <button class="b" data-dept="ELECT">
+                View
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+
+        $(".b").click(function(){
+
+            let d = $(this).data("dept");
+
+            localStorage.setItem("deptName", d);
+
+            window.location.href = "info.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

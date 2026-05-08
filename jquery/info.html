@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Department Details</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #eef3ff;
+        }
+
+        .box{
+            width: 500px;
+            margin: 80px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 2px 2px 10px gray;
+            text-align: center;
+        }
+
+        h1{
+            color: darkblue;
+        }
+
+        p{
+            font-size: 18px;
+            margin-top: 20px;
+            line-height: 30px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="box">
+
+        <h1 id="head"></h1>
+
+        <p id="info"></p>
+
+    </div>
+
+    <script>
+
+        let d = localStorage.getItem("deptName");
+
+        document.getElementById("head").innerHTML = d + " Department";
+
+        let text = "";
+
+        if(d == "IT"){
+            text = "Information Technology department focuses on software, networking and web technologies.";
+        }
+
+        else if(d == "COMP"){
+            text = "Computer department focuses on programming, database and application development.";
+        }
+
+        else if(d == "ETC"){
+            text = "ETC department studies electronics and communication systems.";
+        }
+
+        else if(d == "MECH"){
+            text = "Mechanical department studies machines, engines and manufacturing systems.";
+        }
+
+        else{
+            text = "Electrical department studies circuits, power systems and electrical machines.";
+        }
+
+        document.getElementById("info").innerHTML = text;
+
+    </script>
+
+</body>
+</html>

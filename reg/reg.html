@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #dcecff;
+        }
+
+        .box{
+            width: 400px;
+            background-color: white;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+            color: darkblue;
+        }
+
+        label{
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        .g{
+            margin-top: 10px;
+        }
+
+        .g input{
+            width: auto;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: darkblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="box">
+
+        <h1>User Registration</h1>
+
+        <form id="f">
+
+            <label>First Name</label>
+            <input type="text" id="fn" required>
+
+            <label>Last Name</label>
+            <input type="text" id="ln" required>
+
+            <label>Date of Birth</label>
+            <input type="date" id="db" required>
+
+            <label>Gender</label>
+
+            <div class="g">
+                <input type="radio" name="gen" value="Male" required> Male
+
+                <input type="radio" name="gen" value="Female"> Female
+            </div>
+
+            <label>Mobile Number</label>
+            <input type="text" id="mb" required>
+
+            <label>Email</label>
+            <input type="text" id="em" required>
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        document.getElementById("f").addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            let fn = document.getElementById("fn").value;
+            let ln = document.getElementById("ln").value;
+            let db = document.getElementById("db").value;
+            let mb = document.getElementById("mb").value;
+            let em = document.getElementById("em").value;
+
+            let gen = document.querySelector('input[name="gen"]:checked').value;
+
+            let mcheck = /^[0-9]{10}$/;
+
+            if(!mcheck.test(mb)){
+                alert("Mobile number should be 10 digits");
+                return;
+            }
+
+            let echeck = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if(!echeck.test(em)){
+                alert("Invalid Email");
+                return;
+            }
+
+            let user = {
+                fname: fn,
+                lname: ln,
+                dob: db,
+                gender: gen,
+                mobile: mb,
+                email: em
+            };
+
+            localStorage.setItem("userData", JSON.stringify(user));
+
+            window.location.href = "dis.html";
+
+        });
+
+    </script>
+
+</body>
+</html>

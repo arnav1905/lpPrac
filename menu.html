@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Menu</title>
+
+    <!-- jQuery Mobile CDN -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <style>
+        img {
+            width: 100%;
+            
+            border-radius: 10px;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div data-role="page" id="home">
+
+    <div data-role="header" data-theme="b">
+        <h1>Restaurant Menu</h1>
+    </div>
+
+    <div data-role="content">
+
+        <ul data-role="listview" data-inset="true">
+
+            <li>
+                <a href="#pizza">
+                    <img src="https://images.unsplash.com/photo-1601924582975-7e7a3caa4f3b">
+                    <h2>Pizza</h2>
+                    <p>Cheesy delight</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#burger">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+                    <h2>Burger</h2>
+                    <p>Crunchy and tasty</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#pasta">
+                    <img src="https://images.unsplash.com/photo-1589307004391-1f3c9c61d77a">
+                    <h2>Pasta</h2>
+                    <p>Italian special</p>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+---
+
+<!-- PIZZA PAGE -->
+<div data-role="page" id="pizza">
+
+    <div data-role="header" data-theme="b">
+        <a href="#home" data-icon="back">Back</a>
+        <h1>Pizza</h1>
+    </div>
+
+    <div data-role="content">
+        <img src="https://images.unsplash.com/photo-1601924582975-7e7a3caa4f3b">
+        <h2>Cheese Pizza</h2>
+        <p>Loaded with cheese and toppings.</p>
+        <p class="price">Price: ₹250</p>
+    </div>
+
+</div>
+
+---
+
+<!-- BURGER PAGE -->
+<div data-role="page" id="burger">
+
+    <div data-role="header" data-theme="b">
+        <a href="#home" data-icon="back">Back</a>
+        <h1>Burger</h1>
+    </div>
+
+    <div data-role="content">
+       <img src="Screenshot (102).jpeg" style="width:50%; height:50%;"> <h2>Veg Burger</h2>
+        <p>Crispy patty with fresh veggies.</p>
+        <p class="price">Price: ₹150</p>
+    </div>
+
+</div>
+
+---
+
+<!-- PASTA PAGE -->
+<div data-role="page" id="pasta">
+
+    <div data-role="header" data-theme="b">
+        <a href="#home" data-icon="back">Back</a>
+        <h1>Pasta</h1>
+    </div>
+
+    <div data-role="content">
+        <img src="https://images.unsplash.com/photo-1589307004391-1f3c9c61d77a">
+        <h2>White Sauce Pasta</h2>
+        <p>Creamy and delicious.</p>
+        <p class="price">Price: ₹200</p>
+    </div>
+
+</div>
+
+</body>
+</html>

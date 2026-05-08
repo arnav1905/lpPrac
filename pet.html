@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PetCare Services</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f7f7ff;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#2e7d32;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-weight:bold;
+}
+
+/* HEADER */
+.header{
+    background:linear-gradient(to right,#2e7d32,#66bb6a);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.header h1{
+    font-size:40px;
+    font-weight:bold;
+}
+
+/* SERVICE CARD */
+.service-card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    text-align:center;
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:scale(1.03);
+}
+
+.service-card img{
+    width:70px;
+    margin-bottom:10px;
+}
+
+/* CONTACT BUTTON */
+.btn-contact{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+}
+
+.btn-contact:hover{
+    background:#1b5e20;
+}
+
+/* CONTACT BOX */
+.contact-box{
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-top:20px;
+}
+
+/* FOOTER */
+footer{
+    margin-top:40px;
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg px-3">
+    <a class="navbar-brand" href="#">PetCare Hub 🐾</a>
+</nav>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Pet Care Services Portal</h1>
+    <p>Grooming | Vet Care | Pet Boarding | Training</p>
+</div>
+
+<!-- SERVICES -->
+<div class="container mt-4">
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+                <h5>Pet Grooming</h5>
+                <p>Bath, haircut & hygiene care</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png">
+                <h5>Veterinary Care</h5>
+                <p>Health checkup & treatment</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+                <h5>Pet Boarding</h5>
+                <p>Safe stay for your pets</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CONTACT BUTTON -->
+    <div class="text-center mt-4">
+        <button class="btn-contact" onclick="toggleContact()">
+            Contact Us
+        </button>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="contact" class="contact-box">
+
+        <h4>PetCare Support</h4>
+        <p><b>Phone:</b> +91 98765 43210</p>
+        <p><b>Email:</b> support@petcare.com</p>
+        <p><b>Address:</b> PetCare Center, City Branch</p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 PetCare Hub | All Rights Reserved
+</footer>
+
+<script>
+function toggleContact(){
+    let c = document.getElementById("contact");
+
+    if(c.style.display === "block"){
+        c.style.display = "none";
+    }else{
+        c.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
